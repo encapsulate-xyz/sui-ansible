@@ -2,14 +2,14 @@
 # maintains versions and can overwrite all.yml
 sui:
   validator:
-    version: fdbc1e0e2ed8626677abc33ce00afa1f23cdfe98
+    version: e36218779b8cae73cd5cd3bb07d7eef899385fa1
     external_address: validator.sui.mainnet.encapsulate.xyz
   fullnode:
-    version: fdbc1e0e2ed8626677abc33ce00afa1f23cdfe98
+    version: e36218779b8cae73cd5cd3bb07d7eef899385fa1
   bridge:
-    version: fdbc1e0e2ed8626677abc33ce00afa1f23cdfe98
+    version: e36218779b8cae73cd5cd3bb07d7eef899385fa1
   dummy:
-    version: fdbc1e0e2ed8626677abc33ce00afa1f23cdfe98
+    version: e36218779b8cae73cd5cd3bb07d7eef899385fa1
     external_address: dummy.sui.mainnet.encapsulate.xyz
   hashi:
     version: mainnet-1.0
