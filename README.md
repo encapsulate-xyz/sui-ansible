@@ -168,7 +168,7 @@ With `true`, the run needs:
 
 For a new release, change `sui.validator.birdai.release` in `group_vars/testnet.yml`. The Sui version
 in its name must be the one `version` points to; the playbook doesn't check this. The binary is checked
-against the release's own `SHA256SUMS`.
+against the release's `SHA256SUMS`, whose signature must be from BirdAI's release key.
 
 After you run the playbook, it will ask for confirmation, displaying all the variables and the IP address or DNS of the server you are going to deploy.
 

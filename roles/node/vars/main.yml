@@ -15,6 +15,7 @@ node_service_default_binary_name: sui-node-th
 node_cli_default_binary_name: sui-th
 node_cli_binary_name: sui-cli-th
 node_birdai_binary_name: sui-node-linux-amd64
+node_birdai_release_key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHVz6Ul5dXD6hFtJSMb/7uG0hcrvR6n2XjZTvTIJBbhw
 
 # Environment file names
 node_environment_general_file_name: "{{ service_identifier }}.env"

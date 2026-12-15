@@ -31,9 +31,9 @@
   check_mode: false
   no_log: true
 
-- name: Get the BirdAI release checksum
+- name: Get the BirdAI release checksum and its signature
   ansible.builtin.uri:
-    url: "{{ (node_birdai_release.json.assets | selectattr('name', 'equalto', 'SHA256SUMS') | first).url }}"
+    url: "{{ (node_birdai_release.json.assets | selectattr('name', 'equalto', item) | first).url }}"
     headers:
       Accept: application/octet-stream
       Authorization: "Bearer {{ lookup('env', 'BIRDAI_GITHUB_TOKEN') }}"
@@ -41,9 +41,23 @@
       - Authorization
     return_content: true
     timeout: 60
+  loop: [SHA256SUMS, SHA256SUMS.sig]
   register: node_birdai_checksums
   check_mode: false
   no_log: true
+
+- name: Check the signature of the BirdAI release checksum
+  ansible.builtin.shell:
+    cmd: >-
+      ssh-keygen -Y verify -I birdai-sui-release -n birdai-sui-release
+      -f <(echo 'birdai-sui-release {{ node_birdai_release_key }}') -s <(echo "$SIGNATURE")
+    executable: /bin/bash
+    stdin: "{{ node_birdai_checksums.results[0].content }}"
+    stdin_add_newline: false
+  environment:
+    SIGNATURE: "{{ node_birdai_checksums.results[1].content }}"
+  changed_when: false
+  check_mode: false
 
 # Nothing is downloaded when the installed binary already has this checksum
 - name: Fetch the BirdAI node binary
@@ -54,7 +68,7 @@
       Authorization: "Bearer {{ lookup('env', 'BIRDAI_GITHUB_TOKEN') }}"
     unredirected_headers:
       - Authorization
-    checksum: "sha256:{{ node_birdai_checksums.content | regex_search('([0-9a-f]{64}) +' ~ node_birdai_binary_name, '\\1') | first }}"
+    checksum: "sha256:{{ node_birdai_checksums.results[0].content | regex_search('([0-9a-f]{64}) +' ~ node_birdai_binary_name, '\\1') | first }}"
     dest: "{{ node_bin_dir }}/{{ service_identifier }}"
     owner: root
     group: root
