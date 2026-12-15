@@ -146,12 +146,8 @@ ansible-playbook setup_bridge.yml -l bridge.sui.testnet.encapsulate.xyz -e "fetc
 
 ### BirdAI (testnet validator)
 
-`deploy_birdai` chooses the validator's binary. It is false by default, so set it on every run that
-should keep BirdAI, such as in the Semaphore template:
-
-```bash
-ansible-playbook setup_node.yml -l ts.validator.sui.testnet.encapsulate.xyz -e "deploy_birdai=true"
-```
+`deploy_birdai` chooses the validator's binary. It is true for the testnet validator, set in
+`inventory/testnet.yml`, and false by default elsewhere.
 
 - `true`: [BirdAI's](https://github.com/BirdaiLabs/birdai-sui) build of `sui-node` and its
   `birdai.yaml`, which streams transactions to BirdAI.
