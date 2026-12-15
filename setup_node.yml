@@ -40,5 +40,17 @@
           vars:
             log_file_path: "{{ node_log_file_path }}"
             version_command: "{{ node_bin_dir }}/{{ service_identifier }} --version"
-            expected_version: "{{ sui[type].version[:12] }}"
+            expected_version: "{{ '-birdai' if deploy_birdai | default(false) | bool else sui[type].version[:12] }}"
             health_url: "http://localhost:{{ metrics_port }}/metrics"
+
+        # this metric stays at 0 when the BirdAI stream can't connect
+        - name: Check the BirdAI stream is sending
+          when: deploy_birdai | default(false) | bool and verify_service | default(true) | bool and not ansible_check_mode
+          ansible.builtin.uri:
+            url: "http://localhost:{{ metrics_port }}/metrics"
+            return_content: true
+          register: node_metrics
+          until: node_metrics.content | default('') is search('^birdai_stream_sent_events_total[^ ]* [1-9]', multiline=True)
+          delay: 10
+          retries: 30
+          no_log: true

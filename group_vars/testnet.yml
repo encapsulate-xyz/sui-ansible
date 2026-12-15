@@ -4,6 +4,9 @@ sui:
   validator:
     version: dea419e6261ad8acfa94b580d45069d88f2fba07
     external_address: validator.sui.testnet.encapsulate.xyz
+    # BirdAI's build of sui-node, used when deploy_birdai is true.
+    birdai:
+      release: birdai-sui-testnet-v1.86.0+1
   fullnode:
     version: dea419e6261ad8acfa94b580d45069d88f2fba07
   bridge:
