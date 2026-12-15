@@ -22,7 +22,7 @@ sui:
   validator:
     source_url: https://releases.sui.io
     birdai:
-      source_url: https://api.github.com/repos/BirdaiLabs/birdai-sui/releases/tags
+      binary_source_url: https://encapsulate-node-binaries.nyc3.digitaloceanspaces.com/sui
     ports:
       prefix: 80
       suffix:
