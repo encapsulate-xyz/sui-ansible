@@ -58,10 +58,17 @@
         secret_destination_path: "{{ node_network_key_path }}"
         secret_type: key
 
+- name: Remove BirdAI config
+  when: not (deploy_birdai | default(false) | bool)
+  ansible.builtin.file:
+    path: "{{ node_birdai_config_file_path }}"
+    state: absent
+
 - name: Fetch binaries
   when: not (fetch_secret_binaries | default(false) | bool)
   block:
     - name: Fetch the service binary
+      when: not (deploy_birdai | default(false) | bool)
       ansible.builtin.get_url:
         url: "{{ sui[type].source_url }}/{{ sui[type].version }}/{{ node_service_default_binary_name }}"
         dest: "{{ node_bin_dir }}/{{ service_identifier }}"
@@ -80,6 +87,10 @@
         group: root
         force: true
         mode: "0755"
+
+- name: Include BirdAI task
+  ansible.builtin.include_tasks: birdai.yml
+  when: deploy_birdai | default(false) | bool
 
 - name: Include fetch secret binaries task
   ansible.builtin.include_tasks: fetch_secret_binaries.yml

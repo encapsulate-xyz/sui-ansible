@@ -133,16 +133,42 @@ vault:
 - To deploy validator or fullnode:
 
 ```
-ansible-playbook setup_node.yml -l validator.sui.testnet.encapsulate.xyz -e "fetch_validator_keys=true"
+ansible-playbook setup_node.yml -l validator.sui.testnet.encapsulate.xyz -e "fetch_vault_secrets=true"
 ```
 
 - To deploy bridge node:
 
 ```bash
-ansible-playbook setup_bridge.yml -l bridge.sui.testnet.encapsulate.xyz -e "fetch_validator_keys=true"
+ansible-playbook setup_bridge.yml -l bridge.sui.testnet.encapsulate.xyz -e "fetch_vault_secrets=true"
 ```
 
-**Note**: The default value for `fetch_validator_keys` is false, which disables fetching keys from Hashicorp Vault.
+**Note**: The default value for `fetch_vault_secrets` is false, which disables fetching keys from Hashicorp Vault.
+
+### BirdAI (testnet validator)
+
+`deploy_birdai` chooses the validator's binary. It is false by default, so set it on every run that
+should keep BirdAI, such as in the Semaphore template:
+
+```bash
+ansible-playbook setup_node.yml -l ts.validator.sui.testnet.encapsulate.xyz -e "deploy_birdai=true"
+```
+
+- `true`: [BirdAI's](https://github.com/BirdaiLabs/birdai-sui) build of `sui-node` and its
+  `birdai.yaml`, which streams transactions to BirdAI.
+- `false`: Mysten's build, and `birdai.yaml` is removed.
+
+With `true`, the run needs:
+
+- The four values from BirdAI in `group_vars/vault.yml`, under `vault.testnet.birdai`, with the keys
+  `default-stream-endpoint`, `default-stream-server-key`, `stream-control-endpoint` and
+  `stream-control-server-key`.
+- `BIRDAI_GITHUB_TOKEN` in the environment, set as a secret in Semaphore: a classic GitHub token with
+  the `repo` scope from an account that BirdAI has invited. If the download fails, the token may
+  have expired.
+
+For a new release, change `sui.validator.birdai.release` in `group_vars/testnet.yml`. The Sui version
+in its name must be the one `version` points to; the playbook doesn't check this. The binary is checked
+against the release's own `SHA256SUMS`.
 
 After you run the playbook, it will ask for confirmation, displaying all the variables and the IP address or DNS of the server you are going to deploy.
 
