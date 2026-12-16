@@ -2,17 +2,17 @@
 # maintains versions and can overwrite all.yml
 sui:
   validator:
-    version: dea419e6261ad8acfa94b580d45069d88f2fba07
+    version: a303423c935923b65499483aaf0a6c53b376cf37
     external_address: validator.sui.testnet.encapsulate.xyz
     # BirdAI's build of sui-node, used when deploy_birdai is true.
     birdai:
-      release: birdai-sui-testnet-v1.86.0+1
+      release: birdai-sui-testnet-v1.86.1+1
   fullnode:
-    version: dea419e6261ad8acfa94b580d45069d88f2fba07
+    version: a303423c935923b65499483aaf0a6c53b376cf37
   bridge:
-    version: dea419e6261ad8acfa94b580d45069d88f2fba07
+    version: a303423c935923b65499483aaf0a6c53b376cf37
   dummy:
-    version: dea419e6261ad8acfa94b580d45069d88f2fba07
+    version: a303423c935923b65499483aaf0a6c53b376cf37
     external_address:
   hashi:
     version: testnet-1.1
