@@ -2,17 +2,17 @@
 # maintains versions and can overwrite all.yml
 sui:
   validator:
-    version: f396059cfb6f6515a7c11bba22166d1fe233f28b
+    version: a303423c935923b65499483aaf0a6c53b376cf37
     external_address: validator.sui.mainnet.encapsulate.xyz
   fullnode:
-    version: f396059cfb6f6515a7c11bba22166d1fe233f28b
+    version: a303423c935923b65499483aaf0a6c53b376cf37
   bridge:
-    version: f396059cfb6f6515a7c11bba22166d1fe233f28b
+    version: a303423c935923b65499483aaf0a6c53b376cf37
   dummy:
-    version: f396059cfb6f6515a7c11bba22166d1fe233f28b
+    version: a303423c935923b65499483aaf0a6c53b376cf37
     external_address: dummy.sui.mainnet.encapsulate.xyz
   hashi:
-    version: mainnet-1.0
+    version: mainnet-1.1
     sui_chain_id: 4btiuiMPvEENsttpZC7CZ53DruC3MAgfznDbASZ7DR6S
     validator_address: "0x01d03daf1dc3540b62014b0a6837f21ba72bf9218d6c4b3a2ee65465dde26ff7"
     external_address: https://hashi.sui.mainnet.encapsulate.xyz
